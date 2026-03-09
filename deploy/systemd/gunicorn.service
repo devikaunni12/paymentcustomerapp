@@ -1,0 +1,16 @@
+[Unit]
+Description=Gunicorn daemon for Django backend
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/paymentcustomerapp/backend
+EnvironmentFile=/home/ubuntu/paymentcustomerapp/backend/.env.production
+Environment="DJANGO_SETTINGS_MODULE=backend.settings"
+ExecStart=/home/ubuntu/paymentcustomerapp/backend/.env/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 backend.wsgi:application
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
