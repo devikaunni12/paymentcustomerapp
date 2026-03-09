@@ -5,6 +5,17 @@ This setup hosts both frontend and backend on the same EC2 instance:
 - Django served by Gunicorn on `127.0.0.1:8000`
 - Nginx reverse proxy for Django at `/api/` and `/admin/`
 
+Instance details for this project:
+- Instance ID: `i-0376732738e91f4f6`
+- Public IPv4: `3.26.177.133`
+- App URL: `http://3.26.177.133` (instance ID is not a browser URL)
+
+## 0) Connect to EC2
+
+```bash
+ssh -i /path/to/your-key.pem ubuntu@3.26.177.133
+```
+
 ## 1) Install packages
 
 ```bash
@@ -40,6 +51,8 @@ cd ~/paymentcustomerapp
 chmod +x scripts/deploy_backend.sh scripts/deploy_frontend.sh
 ./scripts/deploy_backend.sh
 ```
+
+On first run, this script may skip `gunicorn` restart until the service is installed in the next step.
 
 ## 5) Install Gunicorn systemd service
 

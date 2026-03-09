@@ -18,5 +18,14 @@ python manage.py migrate --noinput
 python manage.py collectstatic --noinput
 deactivate
 
-sudo systemctl restart gunicorn
-sudo systemctl reload nginx
+if systemctl list-unit-files --type=service | grep -q '^gunicorn\.service'; then
+  sudo systemctl restart gunicorn
+else
+  echo "gunicorn.service is not installed yet. Skipping gunicorn restart."
+fi
+
+if systemctl is-active --quiet nginx; then
+  sudo systemctl reload nginx
+else
+  echo "nginx is not active yet. Skipping nginx reload."
+fi
